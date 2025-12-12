@@ -1,0 +1,22 @@
+2025-11-27 22:58:13.721473: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2025-11-27 22:58:13.781696: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2025-11-27 22:58:16.498131: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+WARNING:tensorflow:From /usr/local/lib/python3.12/dist-packages/tensorflow/python/compat/v2_compat.py:98: disable_resource_variables (from tensorflow.python.ops.resource_variables_toggle) is deprecated and will be removed in a future version.
+Instructions for updating:
+non-resource variables are not supported in the long term
+Traceback (most recent call last):
+  File "/content/drive/.shortcut-targets-by-id/10NtCx8BqNXRuiula7rrVvpv0Z1SxxjIo/wavegan-master/train_wavegan.py", line 660, in <module>
+    incept(args)
+  File "/content/drive/.shortcut-targets-by-id/10NtCx8BqNXRuiula7rrVvpv0Z1SxxjIo/wavegan-master/train_wavegan.py", line 421, in incept
+    gan_saver = tf.train.import_meta_graph(infer_metagraph_fp)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/training/saver.py", line 1587, in import_meta_graph
+    return _import_meta_graph_with_return_elements(meta_graph_or_file,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/training/saver.py", line 1603, in _import_meta_graph_with_return_elements
+    meta_graph_def = meta_graph.read_meta_graph_file(meta_graph_or_file)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/framework/meta_graph.py", line 611, in read_meta_graph_file
+    raise IOError(f"File does not exist. Received: {filename}.")
+OSError: File does not exist. Received: ./train/infer/infer.meta.

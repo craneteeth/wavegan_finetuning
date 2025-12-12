@@ -1,0 +1,30 @@
+1) modify learning rate to 0.1 or 0.01 from line 158, change the modifier
+should be 1 when trying other methods
+checkpoint, store dir train_lr10, train_lr100, train_freeze, train_selective
+
+in run.sh, change this line to designated folder
+env TF_USE_LEGACY_KERAS=1 python backup.py ./train_esc 14400 > backup.log 2>&1 &
+env TF_USE_LEGACY_KERAS=1 python train_wavegan.py preview ./train_lr10 > preview.log 2>&1 &
+env TF_USE_LEGACY_KERAS=1 python train_wavegan.py train ./train_lr10 \
+
+check if it's running?
+ps aux | grep train_wavegan | grep -v grep
+ps aux | grep python
+tail -f train.log
+
+python3 -m venv name
+source tfgpu/bin/activate
+deactivate
+bash run.sh
+
+pkill -9 -f train_wavegan.py
+
+pip install --upgrade "numpy>=1.26,<2"
+pip install "numpy==1.23.4"
+python3 checkstats.py
+
+for lr10, audio 28, 62 pretty good
+
+freeze fad 9.25
+param fad 9.63
+combine fad 9.439057836714278674

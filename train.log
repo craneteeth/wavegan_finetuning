@@ -1,0 +1,111 @@
+2025-12-06 14:30:30.595323: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:From /home/ec2-user/wavegan-master/tfgpu/lib64/python3.9/site-packages/tensorflow/python/compat/v2_compat.py:98: disable_resource_variables (from tensorflow.python.ops.resource_variables_toggle) is deprecated and will be removed in a future version.
+Instructions for updating:
+non-resource variables are not supported in the long term
+Found 400 ANIMAL audio files
+/home/ec2-user/wavegan-master/wavegan.py:66: UserWarning: `tf.layers.dense` is deprecated and will be removed in a future version. Please use `tf.keras.layers.Dense` instead.
+  output = tf.compat.v1.layers.dense(output, 4 * 4 * dim * dim_mul)
+/home/ec2-user/wavegan-master/wavegan.py:13: UserWarning: `tf.layers.conv2d_transpose` is deprecated and will be removed in a future version. Please Use `tf.keras.layers.Conv2DTranspose` instead.
+  return tf.compat.v1.layers.conv2d_transpose(
+/home/ec2-user/wavegan-master/tfgpu/lib64/python3.9/site-packages/google/protobuf/text_format.py:660: UserWarning: float_format is deprecated for text_format. This will turn into error in 7.34.0, please remove it before that.
+  warnings.warn(
+WARNING:tensorflow:From /home/ec2-user/wavegan-master/tfgpu/lib64/python3.9/site-packages/tensorflow/python/autograph/impl/api.py:459: py_func (from tensorflow.python.ops.script_ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+tf.py_func is deprecated in TF V2. Instead, there are two
+    options available in V2.
+    - tf.py_function takes a python function which manipulates tf eager
+    tensors instead of numpy arrays. It's easy to convert a tf eager tensor to
+    an ndarray (just call tensor.numpy()) but having access to eager tensors
+    means `tf.py_function`s can use accelerators such as GPUs as well as
+    being differentiable using a gradient tape.
+    - tf.numpy_function maintains the semantics of the deprecated tf.py_func
+    (it is not differentiable, and manipulates numpy arrays). It drops the
+    stateful argument making all functions stateful.
+    
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1765031433.689058   50315 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 20793 MB memory:  -> device: 0, name: NVIDIA A10G, pci bus id: 0000:00:1e.0, compute capability: 8.6
+--------------------------------------------------------------------------------
+Generator vars
+[100, 32768] (3276800): G/z_project/dense/kernel:0
+[32768] (32768): G/z_project/dense/bias:0
+[1, 25, 1024, 2048] (52428800): G/upconv_0/conv2d_transpose/kernel:0
+[1024] (1024): G/upconv_0/conv2d_transpose/bias:0
+[1, 25, 512, 1024] (13107200): G/upconv_1/conv2d_transpose/kernel:0
+[512] (512): G/upconv_1/conv2d_transpose/bias:0
+[1, 25, 256, 512] (3276800): G/upconv_2/conv2d_transpose/kernel:0
+[256] (256): G/upconv_2/conv2d_transpose/bias:0
+[1, 25, 128, 256] (819200): G/upconv_3/conv2d_transpose/kernel:0
+[128] (128): G/upconv_3/conv2d_transpose/bias:0
+[1, 25, 64, 128] (204800): G/upconv_4/conv2d_transpose/kernel:0
+[64] (64): G/upconv_4/conv2d_transpose/bias:0
+[1, 25, 1, 64] (1600): G/upconv_5/conv2d_transpose/kernel:0
+[1] (1): G/upconv_5/conv2d_transpose/bias:0
+Total params: 73149953 (279.04 MB)
+/home/ec2-user/wavegan-master/wavegan.py:195: UserWarning: `tf.layers.conv1d` is deprecated and will be removed in a future version. Please Use `tf.keras.layers.Conv1D` instead.
+  output = tf.compat.v1.layers.conv1d(output, dim, kernel_len, 4, padding='SAME')
+/home/ec2-user/wavegan-master/wavegan.py:202: UserWarning: `tf.layers.conv1d` is deprecated and will be removed in a future version. Please Use `tf.keras.layers.Conv1D` instead.
+  output = tf.compat.v1.layers.conv1d(output, dim * 2, kernel_len, 4, padding='SAME')
+/home/ec2-user/wavegan-master/wavegan.py:210: UserWarning: `tf.layers.conv1d` is deprecated and will be removed in a future version. Please Use `tf.keras.layers.Conv1D` instead.
+  output = tf.compat.v1.layers.conv1d(output, dim * 4, kernel_len, 4, padding='SAME')
+/home/ec2-user/wavegan-master/wavegan.py:218: UserWarning: `tf.layers.conv1d` is deprecated and will be removed in a future version. Please Use `tf.keras.layers.Conv1D` instead.
+  output = tf.compat.v1.layers.conv1d(output, dim * 8, kernel_len, 4, padding='SAME')
+/home/ec2-user/wavegan-master/wavegan.py:226: UserWarning: `tf.layers.conv1d` is deprecated and will be removed in a future version. Please Use `tf.keras.layers.Conv1D` instead.
+  output = tf.compat.v1.layers.conv1d(output, dim * 16, kernel_len, 4, padding='SAME')
+/home/ec2-user/wavegan-master/wavegan.py:241: UserWarning: `tf.layers.conv1d` is deprecated and will be removed in a future version. Please Use `tf.keras.layers.Conv1D` instead.
+  output = tf.compat.v1.layers.conv1d(output, dim * 32, kernel_len, 4, padding='SAME')
+/home/ec2-user/wavegan-master/wavegan.py:250: UserWarning: `tf.layers.dense` is deprecated and will be removed in a future version. Please use `tf.keras.layers.Dense` instead.
+  output = tf.compat.v1.layers.dense(output, 1)[:, 0]
+--------------------------------------------------------------------------------
+Frozen D vars:
+   D/downconv_0/conv1d/kernel:0
+   D/downconv_0/conv1d/bias:0
+   D/downconv_1/conv1d/kernel:0
+   D/downconv_1/conv1d/bias:0
+   D/downconv_2/conv1d/kernel:0
+   D/downconv_2/conv1d/bias:0
+Trainable D vars:
+   D/downconv_3/conv1d/kernel:0
+   D/downconv_3/conv1d/bias:0
+   D/downconv_4/conv1d/kernel:0
+   D/downconv_4/conv1d/bias:0
+   D/downconv_5/conv1d/kernel:0
+   D/downconv_5/conv1d/bias:0
+   D/output/dense/kernel:0
+   D/output/dense/bias:0
+--------------------------------------------------------------------------------
+Discriminator vars
+[25, 1, 64] (1600): D/downconv_0/conv1d/kernel:0
+[64] (64): D/downconv_0/conv1d/bias:0
+[25, 64, 128] (204800): D/downconv_1/conv1d/kernel:0
+[128] (128): D/downconv_1/conv1d/bias:0
+[25, 128, 256] (819200): D/downconv_2/conv1d/kernel:0
+[256] (256): D/downconv_2/conv1d/bias:0
+[25, 256, 512] (3276800): D/downconv_3/conv1d/kernel:0
+[512] (512): D/downconv_3/conv1d/bias:0
+[25, 512, 1024] (13107200): D/downconv_4/conv1d/kernel:0
+[1024] (1024): D/downconv_4/conv1d/bias:0
+[25, 1024, 2048] (52428800): D/downconv_5/conv1d/kernel:0
+[2048] (2048): D/downconv_5/conv1d/bias:0
+[32768, 1] (32768): D/output/dense/kernel:0
+[1] (1): D/output/dense/bias:0
+Total params: 69875201 (266.55 MB)
+--------------------------------------------------------------------------------
+freeze successful
+I0000 00:00:1765031434.892427   50315 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 20793 MB memory:  -> device: 0, name: NVIDIA A10G, pci bus id: 0000:00:1e.0, compute capability: 8.6
+I0000 00:00:1765031434.919675   50315 mlir_graph_optimization_pass.cc:437] MLIR V1 optimization pass is not enabled
+WARNING:tensorflow:From /home/ec2-user/wavegan-master/tfgpu/lib64/python3.9/site-packages/tensorflow/python/training/saver.py:1177: get_checkpoint_mtimes (from tensorflow.python.checkpoint.checkpoint_management) is deprecated and will be removed in a future version.
+Instructions for updating:
+Use standard file utilities to get mtimes.
+--------------------------------------------------------------------------------
+Training has started. Please use 'tensorboard --logdir=./train_combine' to monitor.
+2025-12-06 14:30:46.605450: I external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:473] Loaded cuDNN version 90501
+WARNING:tensorflow:It seems that global step (tf.train.get_global_step) has not been increased. Current value (could be stable): 60277 vs previous value: 60277. You could increase the global step by passing tf.train.get_global_step() to Optimizer.apply_gradients or Optimizer.minimize.
+WARNING:tensorflow:It seems that global step (tf.train.get_global_step) has not been increased. Current value (could be stable): 60277 vs previous value: 60277. You could increase the global step by passing tf.train.get_global_step() to Optimizer.apply_gradients or Optimizer.minimize.
+WARNING:tensorflow:It seems that global step (tf.train.get_global_step) has not been increased. Current value (could be stable): 60277 vs previous value: 60277. You could increase the global step by passing tf.train.get_global_step() to Optimizer.apply_gradients or Optimizer.minimize.
+WARNING:tensorflow:It seems that global step (tf.train.get_global_step) has not been increased. Current value (could be stable): 60277 vs previous value: 60277. You could increase the global step by passing tf.train.get_global_step() to Optimizer.apply_gradients or Optimizer.minimize.
+WARNING:tensorflow:It seems that global step (tf.train.get_global_step) has not been increased. Current value (could be stable): 60277 vs previous value: 60277. You could increase the global step by passing tf.train.get_global_step() to Optimizer.apply_gradients or Optimizer.minimize.
+WARNING:tensorflow:From /home/ec2-user/wavegan-master/tfgpu/lib64/python3.9/site-packages/tensorflow/python/training/saver.py:1068: remove_checkpoint (from tensorflow.python.checkpoint.checkpoint_management) is deprecated and will be removed in a future version.
+Instructions for updating:
+Use standard file APIs to delete files with this prefix.
+Reached target step 70577. Stopping training.

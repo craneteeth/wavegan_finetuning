@@ -1,0 +1,13 @@
+*.sh
+*.pyc
+*.ipynb_checkpoints
+*.wav
+*.tar.gz
+train/
+web/ckpts
+ESC-50-master/
+train_freeze/
+train_param/
+train_combine/
+train_lr10/
+train_esc/
